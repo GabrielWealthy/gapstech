@@ -5,7 +5,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import ScrollProgressBar from "@/components/layout/ScrollProgressBar";
-import Cursor from "@/components/layout/Cursor";
 import SiteChrome from "@/components/layout/SiteChrome";
 import JsonLd from "@/components/JsonLd";
 
@@ -83,18 +82,32 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
+const SITE_TITLE = "Gapstech | AI Engineering & Business Automation Agency";
+const SITE_DESCRIPTION =
+  "Gapstech builds AI tools, business automations, custom applications, and CRM integrations that connect systems and reduce manual work.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.gapstechs.com"),
-  title: "Gapstech — Innovate. Build. Elevate.",
-  description:
-    "AI Engineer & No-Code/Low-Code Developer specializing in automation (n8n), cloud infrastructure (AWS), and CRM systems.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Gapstech",
+  },
+  description: SITE_DESCRIPTION,
   icons: { icon: "/images/logo/gapstech-mark.png" },
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Gapstech — Innovate. Build. Elevate.",
-    description:
-      "AI Engineer & No-Code/Low-Code Developer specializing in automation (n8n), cloud infrastructure (AWS), and CRM systems.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Gapstech",
     images: ["/images/logo/gapstech-logo.png"],
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/images/logo/gapstech-logo.png"],
   },
 };
 
@@ -118,7 +131,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-background font-body text-foreground antialiased">
         <SiteChrome>
           <ScrollProgressBar />
-          <Cursor />
           <Navbar />
         </SiteChrome>
 

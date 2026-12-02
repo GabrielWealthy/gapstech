@@ -10,7 +10,7 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="relative border-t border-line py-28 md:py-40">
-      <div className="mx-auto max-w-shell px-6">
+      <div className="shell">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -145,6 +145,15 @@ a {
    UTILITIES
    ============================================================ */
 
+/* The single content container. One max-width and one set of
+   responsive side margins, so the header and every section line up
+   on the same vertical edges at all widths. */
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[80rem] px-6 sm:px-10 lg:px-16;
+  }
+}
+
 /* Fine technical grid — depth without decoration */
 .bg-grid {
   background-image:

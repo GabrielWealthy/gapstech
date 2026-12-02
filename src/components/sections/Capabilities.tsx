@@ -15,7 +15,7 @@ export default function Capabilities() {
 
   return (
     <section id="capabilities" className="relative border-t border-line py-24 md:py-32">
-      <div className="mx-auto max-w-shell px-6">
+      <div className="shell">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -23,7 +23,7 @@ export default function Capabilities() {
           transition={{ duration: 0.7, ease: EASE }}
           className="mx-auto max-w-2xl text-center font-display text-display-md font-semibold"
         >
-          What I actually do
+          What we do
         </motion.h2>
 
         <div className="relative mt-20">

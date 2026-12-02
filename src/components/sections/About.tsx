@@ -11,7 +11,7 @@ import RevealImage from "@/components/ui/RevealImage";
 export default function About() {
   return (
     <section id="about" className="relative border-t border-line py-28 md:py-36">
-      <div className="mx-auto max-w-shell px-6">
+      <div className="shell">
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -19,7 +19,7 @@ export default function About() {
           transition={{ duration: 0.6, ease: EASE }}
           className="font-mono text-meta uppercase text-faint"
         >
-          Behind the systems
+          Meet the founder
         </motion.p>
 
         <div className="mt-10 grid gap-x-12 gap-y-12 lg:grid-cols-12">
@@ -32,7 +32,7 @@ export default function About() {
                   initial="hidden" whileInView="show" viewport={viewport} variants={clipUp}
                   className="block"
                 >
-                  I&apos;m Gabriel.
+                  Meet Gabriel, Founder of Gapstech.
                 </motion.span>
               </span>
             </h2>
