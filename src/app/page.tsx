@@ -9,6 +9,20 @@ import Process from "@/components/sections/Process";
 import Interlude from "@/components/sections/Interlude";
 import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
+import JsonLd from "@/components/JsonLd";
+import { FAQS } from "@/lib/content/faq";
+
+/* FAQ rich result — the questions and answers are the same ones rendered
+   in the FAQ section, so the structured data never diverges from the page. */
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
 
 /* Composition rhythm — no two adjacent sections share a layout, and the
    work sits high so visitors see proof before reading service copy:
@@ -19,6 +33,7 @@ import Contact from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqJsonLd} />
       <Hero />
       <Work />
       <Problem />

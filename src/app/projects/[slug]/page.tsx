@@ -6,6 +6,9 @@ import { getProjectBySlug } from "@/lib/projects";
 import { displayTags, distinctRepoUrl } from "@/lib/project-display";
 import Markdown from "@/components/Markdown";
 import MagneticButton from "@/components/ui/MagneticButton";
+import JsonLd from "@/components/JsonLd";
+
+const SITE_URL = "https://www.gapstechs.com";
 
 export async function generateMetadata({
   params,
@@ -18,10 +21,12 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Gapstech`,
     description: project.summary,
+    alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       title: `${project.title} — Gapstech`,
       description: project.summary,
       type: "article",
+      url: `/projects/${slug}`,
       images: project.coverImageUrl ? [project.coverImageUrl] : [],
     },
   };
@@ -65,9 +70,38 @@ export default async function ProjectDetailPage({
   const repo = distinctRepoUrl(project);
   const dateLabel = formatDate(project.projectDate);
   const liveHost = project.liveUrl?.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const canonical = `${SITE_URL}/projects/${project.slug}`;
+  const projectDate = new Date(project.projectDate);
+  const dateCreated = Number.isNaN(projectDate.getTime())
+    ? undefined
+    : projectDate.toISOString().slice(0, 10);
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/#projects` },
+      { "@type": "ListItem", position: 3, name: project.title, item: canonical },
+    ],
+  };
+
+  const workJsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.summary,
+    url: canonical,
+    creator: { "@id": `${SITE_URL}/#gabriel` },
+    ...(project.coverImageUrl ? { image: project.coverImageUrl } : {}),
+    ...(dateCreated ? { dateCreated } : {}),
+    ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
+  };
 
   return (
     <article className="relative pb-32 pt-32 md:pt-40">
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={workJsonLd} />
       <div className="mx-auto w-full max-w-4xl px-6">
         {/* Return path — keeps the case study inside the site's narrative */}
         <Link
