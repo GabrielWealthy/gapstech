@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { EASE, viewport } from "@/lib/motion";
 
 const STEPS = [
-  { step: "01", title: "Map", body: "I trace how the work actually moves today — including the steps nobody documented." },
+  { step: "01", title: "Map", body: "We trace how the work actually moves today — including the steps nobody documented." },
   { step: "02", title: "Cut", body: "The handoffs that exist only because two tools don't talk get automated first." },
   { step: "03", title: "Build", body: "No-code where it's faster, code where it's necessary. Fit, never ideology." },
   { step: "04", title: "Ship", body: "Deployed on infrastructure that holds, with the failure cases handled." },
@@ -23,7 +23,7 @@ export default function Process() {
 
   return (
     <section className="relative border-t border-line py-20 md:py-28">
-      <div className="mx-auto max-w-shell px-6">
+      <div className="shell">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -31,7 +31,7 @@ export default function Process() {
           transition={{ duration: 0.7, ease: EASE }}
           className="mx-auto max-w-xl text-center font-display text-display-sm font-semibold"
         >
-          How the work gets done
+          How we work
         </motion.h2>
 
         <div ref={ref} className="relative mt-20">

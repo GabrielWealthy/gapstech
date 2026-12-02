@@ -58,7 +58,7 @@ export default function Navbar() {
           : "border-b border-transparent bg-transparent"
       )}
     >
-      <nav className="mx-auto flex max-w-shell items-center justify-between px-6 py-5">
+      <nav className="shell flex items-center justify-between py-5">
         <Link href="/" className="flex items-center gap-3" aria-label="Gapstech home">
           <Image
             src="/images/logo/gapstech-mark.png"
@@ -103,7 +103,7 @@ export default function Navbar() {
             href="/#contact"
             className="hidden rounded-full border border-line-strong px-5 py-2 text-sm text-foreground transition-colors duration-300 hover:border-accent hover:text-accent lg:inline-block"
           >
-            Start a project
+            Discuss your project
           </Link>
 
           <button
@@ -173,7 +173,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block rounded-full bg-accent px-8 py-4 text-center text-sm font-medium text-white"
               >
-                Start a project
+                Discuss your project
               </Link>
             </motion.div>
           </motion.div>

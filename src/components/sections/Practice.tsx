@@ -22,7 +22,7 @@ export default function Practice() {
 
   return (
     <section id="solutions" className="relative border-t border-line py-32 md:py-44">
-      <div className="mx-auto max-w-shell px-6">
+      <div className="shell">
         {/* Small label, right-aligned — a different heading position again */}
         <div className="grid gap-x-10 gap-y-20 lg:grid-cols-12">
           <motion.h2

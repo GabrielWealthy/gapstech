@@ -13,7 +13,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-line bg-surface-sunken">
-      <div className="mx-auto max-w-shell px-6 py-16">
+      <div className="shell py-16">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link href="/" className="flex items-center gap-3" aria-label="Gapstech home">
@@ -61,7 +61,7 @@ export default function Footer() {
                   href="/#contact"
                   className="text-sm text-muted transition-colors hover:text-accent"
                 >
-                  Start a project
+                  Discuss your project
                 </Link>
               </li>
             </ul>
@@ -73,7 +73,7 @@ export default function Footer() {
             © {year} Gapstech
           </p>
           <p className="font-mono text-meta uppercase text-faint">
-            AI Engineer &amp; No-Code/Low-Code Developer
+            AI Engineering &amp; Automation Agency
           </p>
         </div>
       </div>

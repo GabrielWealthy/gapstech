@@ -21,7 +21,7 @@ export default function Contact() {
     <section id="contact" className="relative overflow-hidden border-t border-line">
       <div className="bg-atmosphere pointer-events-none absolute inset-0 rotate-180" />
 
-      <div className="relative mx-auto max-w-shell px-6 py-32 md:py-48">
+      <div className="shell relative py-32 md:py-48">
         <h2 className="mx-auto max-w-4xl text-center font-display text-display-lg font-semibold">
           <span className="block overflow-hidden pb-[0.1em] -mb-[0.1em]">
             <motion.span initial="hidden" whileInView="show" viewport={viewport} variants={clipUp} className="block">
@@ -45,8 +45,8 @@ export default function Contact() {
           transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
           className="mx-auto mt-10 max-w-xl text-center text-lg leading-relaxed text-muted"
         >
-          Tell me what you&apos;re trying to solve. You&apos;ll get a straight answer on
-          what&apos;s achievable and by when — whether that ends up being me or not.
+          Tell us what you&apos;re trying to solve. You&apos;ll get a straight answer on
+          what&apos;s achievable and by when — whether that&apos;s a fit for us or not.
         </motion.p>
 
         <motion.div
@@ -75,7 +75,7 @@ export default function Contact() {
       </div>
 
       {/* Functional detail, kept quiet and well below the statement */}
-      <div className="relative mx-auto max-w-shell px-6 pb-32">
+      <div className="shell relative pb-32">
         <div className="grid gap-16 border-t border-line pt-20 lg:grid-cols-2 lg:gap-12">
           <motion.div
             id="send"

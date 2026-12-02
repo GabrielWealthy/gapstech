@@ -17,9 +17,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
-  if (!project) return { title: "Project not found — Gapstech" };
+  if (!project) return { title: "Project not found" };
   return {
-    title: `${project.title} — Gapstech`,
+    title: project.title,
     description: project.summary,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
@@ -242,7 +242,7 @@ export default async function ProjectDetailPage({
             Have a workflow that should run like this?
           </h2>
           <p className="mt-4 max-w-measure leading-relaxed text-muted">
-            Tell me where work is getting stuck and I&apos;ll show you how automation and the right
+            Tell us where work is getting stuck and we&apos;ll show you how automation and the right
             systems could take it off your team.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-6">
