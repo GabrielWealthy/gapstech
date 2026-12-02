@@ -10,19 +10,20 @@ import Interlude from "@/components/sections/Interlude";
 import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
 
-/* Composition rhythm — no two adjacent sections share a layout:
-   hero asymmetric, problem full width, capabilities centred over
-   full-width rows, practice on a broken grid, work horizontal,
-   about compact with a small portrait, process a timeline,
-   interlude a statement with a detail, FAQ centred, CTA full width. */
+/* Composition rhythm — no two adjacent sections share a layout, and the
+   work sits high so visitors see proof before reading service copy:
+   hero asymmetric, work horizontal, problem full width, capabilities
+   centred over full-width rows, practice on a broken grid, about compact
+   with a small portrait, process a timeline, interlude a statement with a
+   detail, FAQ centred, CTA full width. */
 export default function Home() {
   return (
     <>
       <Hero />
+      <Work />
       <Problem />
       <Capabilities />
       <Practice />
-      <Work />
       <BuiltWith />
       <About />
       <Process />
