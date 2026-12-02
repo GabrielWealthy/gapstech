@@ -50,7 +50,7 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
                   <span className="block font-display text-2xl font-semibold text-muted transition-colors duration-300 group-hover:text-foreground md:text-3xl">
                     {project.title}
                   </span>
-                  <span className="mt-2 block max-w-measure text-sm text-faint">
+                  <span className="mt-2 block max-w-measure text-sm text-muted">
                     {project.summary}
                   </span>
                 </span>

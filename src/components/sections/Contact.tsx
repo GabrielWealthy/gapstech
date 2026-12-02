@@ -56,9 +56,7 @@ export default function Contact() {
           transition={{ duration: 0.8, delay: 0.22, ease: EASE }}
           className="mt-14 flex flex-wrap items-center justify-center gap-8"
         >
-          <MagneticButton href={WHATSAPP_URL} external>
-            Start a project
-          </MagneticButton>
+          <MagneticButton href="#send">Discuss a project</MagneticButton>
           <a
             href="#booking"
             className="font-mono text-meta uppercase text-muted underline decoration-line-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent"
@@ -71,7 +69,7 @@ export default function Contact() {
             rel="noopener noreferrer"
             className="font-mono text-meta uppercase text-muted underline decoration-line-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent"
           >
-            WhatsApp
+            Chat on WhatsApp
           </a>
         </motion.div>
       </div>
@@ -80,10 +78,12 @@ export default function Contact() {
       <div className="relative mx-auto max-w-shell px-6 pb-32">
         <div className="grid gap-16 border-t border-line pt-20 lg:grid-cols-2 lg:gap-12">
           <motion.div
+            id="send"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewport}
             transition={{ duration: 0.7, ease: EASE }}
+            className="scroll-mt-32"
           >
             <h3 className="font-mono text-meta uppercase text-faint">Send a message</h3>
             <div className="mt-8">
